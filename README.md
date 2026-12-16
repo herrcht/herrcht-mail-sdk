@@ -1,6 +1,6 @@
 # Herrcht Mail SDK (`herrcht-mail-sdk`)
 
-Lightweight, zero-dependency Java 21 Service Provider Interface (SPI) for building custom email delivery plugins for **Herrcht Server**.
+Lightweight, zero-dependency Java 25 Service Provider Interface (SPI) for building custom email delivery plugins for **Herrcht Server**.
 
 ## Why an SDK?
 Running a self-hosted MTA with clean IP reputation (SPF, DKIM, DMARC) is operationally heavy for community server operators. While `herrcht-server` ships with a built-in **SMTP Relay** adapter, this SDK lets administrators and developers integrate any HTTP transactional email API (such as Resend, Amazon SES, Postmark, Mailgun, or Brevo) as an external `.jar` plugin.
