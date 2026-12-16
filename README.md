@@ -13,7 +13,7 @@ Add the GitHub Packages repository and dependency to your project's `pom.xml`:
 <repositories>
     <repository>
         <id>github</id>
-        <url>[https://maven.pkg.github.com/herrcht/herrcht-mail-sdk](https://maven.pkg.github.com/herrcht/herrcht-mail-sdk)</url>
+        <url>https://maven.pkg.github.com/herrcht/herrcht-mail-sdk</url>
     </repository>
 </repositories>
 
