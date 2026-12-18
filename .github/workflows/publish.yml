@@ -12,8 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  packages: write
+  contents: read
 
 jobs:
   validate:
@@ -33,14 +32,13 @@ jobs:
       - name: Compile and run tests
         run: mvn -B clean verify
 
-  publish-package:
-    name: Publish to GitHub Packages & Release
+  publish-central:
+    name: Publish to Maven Central & GitHub Release
     needs: validate
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      packages: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -52,30 +50,42 @@ jobs:
           java-version: '25'
           cache: 'maven'
 
-      - name: Configure Maven settings for GitHub Packages
+      - name: Configure Maven settings for Central Portal
         run: |
           mkdir -p ~/.m2
           cat <<EOF > ~/.m2/settings.xml
           <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
                     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-                    xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings-1.0.0.xsd">
+                    xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings.xml">
             <servers>
               <server>
-                <id>github</id>
-                <username>${{ github.actor }}</username>
-                <password>${{ secrets.GITHUB_TOKEN }}</password>
+                <id>central</id>
+                <username>${{ secrets.CENTRAL_USERNAME }}</username>
+                <password>${{ secrets.CENTRAL_PASSWORD }}</password>
               </server>
             </servers>
           </settings>
           EOF
+
+      - name: Import GPG key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          echo "$GPG_PRIVATE_KEY" | gpg --batch --import
+          echo "export GPG_TTY=$(tty)" >> ~/.bashrc
 
       - name: Set release version from Git tag
         run: |
           RELEASE_VERSION="${GITHUB_REF_NAME#v}"
           mvn -B versions:set -DnewVersion="$RELEASE_VERSION" -DgenerateBackupPoms=false
 
-      - name: Deploy JAR to GitHub Packages
-        run: mvn -B -s ~/.m2/settings.xml clean deploy -DskipTests
+      - name: Deploy to Maven Central
+        env:
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          mvn -B -s ~/.m2/settings.xml clean deploy -DskipTests \
+            -Dgpg.passphrase="$GPG_PASSPHRASE"
 
       - name: Create GitHub Release with JAR artifacts
         uses: softprops/action-gh-release@v2
@@ -83,4 +93,7 @@ jobs:
           generate_release_notes: true
           files: |
             target/herrcht-mail-sdk-*.jar
+            target/herrcht-mail-sdk-*.jar.asc
+            target/herrcht-mail-sdk-*.pom
+            target/herrcht-mail-sdk-*.pom.asc
           fail_on_unmatched_files: true

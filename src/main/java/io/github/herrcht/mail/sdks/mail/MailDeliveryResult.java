@@ -1,4 +1,4 @@
-package io.github.herrcht.mail.sdk;
+package io.github.herrcht.mail.sdks.mail;
 
 import java.time.Instant;
 import java.util.Objects;

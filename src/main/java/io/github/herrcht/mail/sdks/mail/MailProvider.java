@@ -1,4 +1,4 @@
-package io.github.herrcht.mail.sdk;
+package io.github.herrcht.mail.sdks.mail;
 
 /**
  * Contrato principal para provedores de entrega de e-mail do Herrcht Server.

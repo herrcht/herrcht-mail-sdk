@@ -1,4 +1,4 @@
-package io.github.herrcht.mail.sdk;
+package io.github.herrcht.mail.sdks.mail;
 
 /**
  * Exceção lançada por implementações de {@link MailProvider}.

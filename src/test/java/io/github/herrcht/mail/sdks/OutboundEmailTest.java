@@ -1,5 +1,8 @@
-package io.github.herrcht.mail.sdk;
+package io.github.herrcht.mail.sdks;
 
+import io.github.herrcht.mail.sdks.mail.MailDeliveryException;
+import io.github.herrcht.mail.sdks.mail.MailProviderConfig;
+import io.github.herrcht.mail.sdks.mail.OutboundEmail;
 import org.junit.jupiter.api.Test;
 
 import java.util.Locale;

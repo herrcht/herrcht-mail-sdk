@@ -5,21 +5,14 @@ Lightweight, zero-dependency Java 25 Service Provider Interface (SPI) for buildi
 ## Why an SDK?
 Running a self-hosted MTA with clean IP reputation (SPF, DKIM, DMARC) is operationally heavy for community server operators. While `herrcht-server` ships with a built-in **SMTP Relay** adapter, this SDK lets administrators and developers integrate any HTTP transactional email API (such as Resend, Amazon SES, Postmark, Mailgun, or Brevo) as an external `.jar` plugin.
 
-## Consuming the SDK via GitHub Packages
+## Consuming the SDK via Maven Central
 
-Add the GitHub Packages repository and dependency to your project's `pom.xml`:
+Add the dependency to your project's `pom.xml` (no custom repository or authentication required):
 
 ```xml
-<repositories>
-    <repository>
-        <id>github</id>
-        <url>https://maven.pkg.github.com/herrcht/herrcht-mail-sdk</url>
-    </repository>
-</repositories>
-
 <dependencies>
     <dependency>
-        <groupId>io.github.herrcht</groupId>
+        <groupId>io.github.herrcht.sdks</groupId>
         <artifactId>herrcht-mail-sdk</artifactId>
         <version>0.1.0</version>
     </dependency>
@@ -27,16 +20,16 @@ Add the GitHub Packages repository and dependency to your project's `pom.xml`:
 
 ```
 
-*(Note: GitHub Packages requires authenticating with a GitHub Personal Access Token with `read:packages` scope in your `~/.m2/settings.xml`, or using `GITHUB_TOKEN` inside GitHub Actions.)*
+> **Legacy GitHub Packages note:** Earlier versions were published under `io.github.herrcht:herrcht-mail-sdk` on GitHub Packages (`https://maven.pkg.github.com/herrcht/herrcht-mail-sdk`), which required `read:packages` credentials. New releases target Maven Central under `io.github.herrcht.sdks`.
 
 ## Building a Custom Provider Plugin
 
-1. Implement `io.github.herrcht.mail.sdk.MailProvider` with a public no-arg constructor:
+1. Implement `MailProvider` with a public no-arg constructor:
 
 ```java
 package com.example.herrcht.resend;
 
-import io.github.herrcht.mail.sdk.*;
+import io.github.herrcht.mail.sdks.mail.*;
 
 public class ResendMailProvider implements MailProvider {
     private MailProviderConfig config;
@@ -63,7 +56,7 @@ public class ResendMailProvider implements MailProvider {
 
 ```
 
-2. Register your implementation in `src/main/resources/META-INF/services/io.github.herrcht.mail.sdk.MailProvider`:
+2. Register your implementation in `src/main/resources/META-INF/services/io.github.herrcht.mail.sdks.mail.MailProvider`:
 
 ```text
 com.example.herrcht.resend.ResendMailProvider
