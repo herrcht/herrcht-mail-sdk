@@ -14,7 +14,7 @@ Add the dependency to your project's `pom.xml` (no custom repository or authenti
     <dependency>
         <groupId>io.github.herrcht.sdks</groupId>
         <artifactId>herrcht-mail-sdk</artifactId>
-        <version>0.1.0</version>
+        <version>0.1.1</version>
     </dependency>
 </dependencies>
 
