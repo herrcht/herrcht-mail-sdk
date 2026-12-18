@@ -84,7 +84,7 @@ jobs:
         env:
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
         run: |
-          mvn -B -s ~/.m2/settings.xml clean deploy -DskipTests \
+          mvn -B -Prelease -s ~/.m2/settings.xml clean deploy -DskipTests \
             -Dgpg.passphrase="$GPG_PASSPHRASE"
 
       - name: Create GitHub Release with JAR artifacts
